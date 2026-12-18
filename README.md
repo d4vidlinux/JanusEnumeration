@@ -2,7 +2,14 @@
 
 Janus is a multithreaded directory enumeration tool written in Python. It performs concurrent HTTP requests against a target using a supplied wordlist to discover directories and files.
 
-print in the output any request other than 404
+print the result in a colored output
+
+- Green ￫ Between 200 and 299
+- Yellow ￫ Between 300 and 399
+
+if verbose mode:
+
+- Red ￫ 400 or higher
 
 The script uses the following syntax:
 
@@ -44,6 +51,10 @@ Options
 - System overload due to a high number of requests
 
 ### An unknown Request error
+
+### Status code
+
+- 400 or higher
 
 ## Features 
 

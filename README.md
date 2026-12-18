@@ -2,6 +2,8 @@
 
 Janus is a multithreaded directory enumeration tool written in Python. It performs concurrent HTTP requests against a target using a supplied wordlist to discover directories and files.
 
+print in the output any request other than 404
+
 The script uses the following syntax:
 
 `python3 janus.py -u URL -w WORDLIST`
@@ -24,9 +26,24 @@ Options
 
 -u, --url         Target URL
 -w, --wordlist    Wordlist path
--t, --threads     Number of threads
--T, --timeout     Request timeout
+-t, --threads     Number of threads | Default 20
+-T, --timeout     Request timeout | Default 10 sec
+-v, --verbose     Show message errors
 ```
+
+
+## Errors
+
+### Connection
+- DNS failure or refused connection
+
+### Timeout
+- Server took too long to respond
+
+### Too Many Redirects
+- System overload due to a high number of requests
+
+### An unknown Request error
 
 ## Features 
 
@@ -57,12 +74,12 @@ Options
 ```bash
     chmod +x janus.py
 ```
-6. Install the requirements: 
+4. Install the requirements: 
 ```bash
     pip install -r requirements.txt
 ```
 
-7. Execute:
+5. Execute:
 ```bash
     python janus.py -u http://example.com -w wordlist.txt
 ```

@@ -55,8 +55,14 @@ def main():
             r = session.get(url+word, timeout=TIMEOUT)
             result = f"[+] {url}{word} - {r.status_code}"
 
-            if r.status_code != 404:
+            if r.status_code >= 200 and r.status_code < 300:
                 print(f"\033[32m{result}\033[0m")
+
+            if r.status_code >= 300 and r.status_code < 400:
+                print(f"\033[33m{result}\033[0m")
+
+            if r.status_code >= 400 and args.verbose:
+                print(f"\033[31m{result}\033[0m")
 
             
 
